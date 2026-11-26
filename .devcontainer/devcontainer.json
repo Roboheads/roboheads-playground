@@ -13,8 +13,13 @@
   // Virtual desktop in the browser: http://localhost:6080 (password: vscode). Same on Windows/Mac/Linux.
   // The feature sets DISPLAY=:1 itself.
   "features": { "ghcr.io/devcontainers/features/desktop-lite:1": {} },
-  "forwardPorts": [6080],
-  "portsAttributes": { "6080": { "label": "Desktop (noVNC)", "onAutoForward": "notify" } },
+  // Xpra (native client, faster): in the container run `xpra start :100 --bind-tcp=0.0.0.0:14500 --daemon=yes`,
+  // then `DISPLAY=:100 ros2 launch ...`; on the host `xpra attach tcp://localhost:14500`.
+  "forwardPorts": [6080, 14500],
+  "portsAttributes": {
+    "6080": { "label": "Desktop (noVNC)", "onAutoForward": "notify" },
+    "14500": { "label": "Desktop (Xpra)", "onAutoForward": "silent" }
+  },
   // ~/ros2_ws points into the repo, so the code survives when the container is deleted
   "postCreateCommand": "mkdir -p ${containerWorkspaceFolder}/ros2_ws/src && ln -sfn ${containerWorkspaceFolder}/ros2_ws ~/ros2_ws && grep -q jazzy ~/.bashrc || echo 'source /opt/ros/jazzy/setup.bash' >> ~/.bashrc",
   "customizations": { "vscode": {

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>panda_goal</name>
+  <version>0.0.0</version>
+  <description>Send a MoveIt goal to the mock Panda from Python (moveit_py)</description>
+  <maintainer email="dim.dimitriadis03@gmail.com">ubuntu</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>moveit_py</exec_depend>
+  <exec_depend>moveit_configs_utils</exec_depend>
+  <exec_depend>moveit_resources_panda_moveit_config</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
